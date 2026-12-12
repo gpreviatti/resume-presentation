@@ -82,9 +82,19 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      font-family: inherit;
       font-weight: 600;
       font-size: 0.92rem;
       color: var(--text);
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .brand:hover {
+      opacity: 0.75;
     }
 
     .brand-dot {
@@ -682,10 +692,10 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
+    <button class="brand" id="btn-home" type="button" aria-label="Go to start">
       <span class="brand-dot"></span>
       <span>Giovanni Brunno Previatti</span>
-    </div>
+    </button>
     <div class="controls">
       <div class="lang-group" role="group" aria-label="Language selector">
         <button class="lang-btn" id="btn-lang-en" type="button">EN</button>
@@ -1219,6 +1229,7 @@
       updateChrome();
     }
 
+    document.getElementById("btn-home").addEventListener("click", () => goToSlide(0));
     document.getElementById("btn-prev").addEventListener("click", () => goToSlide(currentSlide - 1));
     document.getElementById("btn-next").addEventListener("click", () => goToSlide(currentSlide + 1));
 
