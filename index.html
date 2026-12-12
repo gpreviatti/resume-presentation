@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giovanni Brunno Previatti — Career Presentation</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --accent-text: #1d4ed8;
+      --edu-accent: #0d9488;
+      --edu-soft: rgba(13, 148, 136, 0.12);
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-elevated: #111827;
+      --bg-subtle: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --border: #1e293b;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-text: #93c5fd;
+      --edu-accent: #2dd4bf;
+      --edu-soft: rgba(45, 212, 191, 0.14);
+      --shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background var(--transition), color var(--transition);
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Top Chrome */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: color-mix(in srgb, var(--bg-elevated) 85%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .lang-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      padding: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--bg-elevated);
+      color: var(--accent-text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--border);
+      z-index: 49;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 10%;
+      transition: width 0.35s ease;
+    }
+
+    /* Deck Container */
+    .deck {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      padding-top: 63px;
+      padding-bottom: 68px;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 63px 0 68px 0;
+      padding: 28px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px) scale(0.99);
+      transition: opacity 0.32s ease, transform 0.32s ease;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 1060px;
+      margin: auto;
+    }
+
+    /* Typography & Badges */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4.5vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-lead {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.2s ease;
+    }
+
+    .contact-chip:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      color: var(--accent-text);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent-text);
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Timeline Slide */
+    .timeline-wrapper {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .timeline-item {
+      position: relative;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .timeline-item.clickable {
+      cursor: pointer;
+    }
+
+    .timeline-item.clickable:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .timeline-dot {
+      flex-shrink: 0;
+      width: 12px;
+      height: 12px;
+      margin-top: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .timeline-item.edu .timeline-dot {
+      background: var(--edu-accent);
+      box-shadow: 0 0 0 4px var(--edu-soft);
+    }
+
+    .timeline-period {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-text);
+      margin-bottom: 3px;
+    }
+
+    .timeline-item.edu .timeline-period {
+      color: var(--edu-accent);
+    }
+
+    .timeline-role {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .timeline-org {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .timeline-hint {
+      margin-top: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    /* Experience Detail Slide */
+    .exp-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .exp-company {
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .exp-company a:hover {
+      color: var(--accent-text);
+      text-decoration: underline;
+    }
+
+    .exp-role {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--accent-text);
+      margin-top: 4px;
+    }
+
+    .exp-period-badge {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .exp-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 20px;
+    }
+
+    .exp-block-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-soft);
+      margin-bottom: 10px;
+    }
+
+    .exp-text {
+      font-size: 0.97rem;
+      line-height: 1.62;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .project-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .project-item strong {
+      color: var(--text);
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tech-tag {
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Education & Stack Slide */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .edu-item {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .edu-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .edu-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .edu-meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Bottom Navigation */
+    .bottombar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 68px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      z-index: 50;
+    }
+
+    .nav-buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .nav-btn.primary {
+      color: #0b1120;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .slide-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background: var(--border);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dot.active {
+      width: 22px;
+      background: var(--accent);
+    }
+
+    .counter {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      min-width: 64px;
+      text-align: right;
+    }
+
+    @media (max-width: 860px) {
+      .slide { padding: 20px; }
+      .exp-grid, .timeline-wrapper, .two-col {
+        grid-template-columns: 1fr;
+      }
+      .slide-dots { display: none; }
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      html, body { overflow: visible; height: auto; }
+      .topbar, .bottombar, .progress-track { display: none; }
+      .deck { padding: 0; height: auto; }
+      .slide {
+        position: static;
+        opacity: 1;
+        pointer-events: auto;
+        transform: none;
+        page-break-after: always;
+        break-after: page;
+        padding: 20px 0;
+      }
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .card {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>Giovanni Brunno Previatti</span>
+    </div>
+    <div class="controls">
+      <div class="lang-group" role="group" aria-label="Language selector">
+        <button class="lang-btn" id="btn-lang-en" type="button">EN</button>
+        <button class="lang-btn" id="btn-lang-pt" type="button">PT</button>
+      </div>
+      <a class="btn-pill" id="btn-pdf" href="resume-en-us.pdf" download="Giovanni_Brunno_Previatti_Resume_EN.pdf" aria-label="Download PDF">
+        <span>⬇</span>
+        <span id="pdf-label">Download PDF</span>
+      </a>
+      <button class="btn-pill" id="btn-theme" type="button" aria-label="Toggle theme">
+        <span id="theme-icon">🌙</span>
+        <span id="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+  <main class="deck" id="deck"></main>
+
+  <footer class="bottombar">
+    <div class="nav-buttons">
+      <button class="nav-btn" id="btn-prev" type="button"></button>
+      <button class="nav-btn primary" id="btn-next" type="button"></button>
+    </div>
+    <div class="slide-dots" id="slide-dots"></div>
+    <div class="counter" id="slide-counter"></div>
+  </footer>
+
+  <script>
+    const DATA = {
+      en: {
+        ui: {
+          prev: "← Previous",
+          next: "Next →",
+          dark: "Dark",
+          light: "Light",
+          downloadPdf: "Download PDF",
+          pdfFile: "resume-en-us.pdf",
+          pdfDownloadName: "Giovanni_Brunno_Previatti_Resume_EN.pdf",
+          coverEyebrow: "Career Presentation",
+          coverTitle: "Giovanni Brunno Previatti",
+          coverSubtitle: "Senior Software Engineer & AI Engineer — Building scalable cloud-native & enterprise systems",
+          statExpValue: "6",
+          statExpLabel: "Detailed Recent Roles (2020–Present)",
+          statStartValue: "2015",
+          statStartLabel: "Career & Academic Journey Start",
+          statLangValue: "C1 / Native",
+          statLangLabel: "English (Advanced) & Portuguese",
+          timelineEyebrow: "Career Timeline · Last 6 Experiences",
+          timelineTitle: "Career & Education Timeline",
+          timelineLead: "Note: This timeline considers only my last 6 professional experiences (Dec 2020–Present), alongside my academic milestones (2015–2024). Click any experience to view its full details.",
+          clickHint: "Click to view details →",
+          expPrefix: "Detailed Experience",
+          of: "of",
+          responsibilities: "Responsibilities",
+          mainProjects: "Main Projects",
+          technologies: "Technologies",
+          eduEyebrow: "Background & Skills",
+          eduTitle: "Education, Languages & Core Stack",
+          eduLead: "Academic foundation combined with continuous architecture specialization.",
+          educationHeading: "Education",
+          languagesHeading: "Languages",
+          stackHeading: "Core Technology Stack",
+          closingEyebrow: "Let's Connect",
+          closingTitle: "Thank You",
+          closingLead: "Open to discussing software architecture, .NET & Azure ecosystems, distributed systems, and AI-driven engineering."
+        },
+        contacts: [
+          { label: "(19) 9.9575-2118", href: "https://api.whatsapp.com/send?phone=5519995752118", icon: "📱" },
+          { label: "gpreviatt@gmail.com", href: "mailto:gpreviatt@gmail.com", icon: "✉️" },
+          { label: "LinkedIn", href: "https://www.linkedin.com/in/gpreviatti", icon: "💼" },
+          { label: "GitHub", href: "https://github.com/gpreviatti", icon: "💻" }
+        ],
+        timeline: [
+          { type: "edu", period: "Feb 2015 – Dec 2018", title: "Bachelor of Computer Science", org: "Universidade Paulista (UNIP)" },
+          { type: "exp", expIndex: 0, period: "Dec 2020 – May 2021", title: "Mid Software Engineer", org: "Fitcard" },
+          { type: "exp", expIndex: 1, period: "Jun 2021 – Dec 2022", title: "Mid Software Engineer", org: "CI&T Software S/A (B2B Retail)" },
+          { type: "edu", period: "Jan 2023 – Oct 2024", title: "MBA: Full Cycle Architecture", org: "FULL CYCLE LTDA" },
+          { type: "exp", expIndex: 2, period: "Jan 2023 – Feb 2024", title: "Mid Software Engineer", org: "CI&T Software S/A (UK Coffee Chain / IoT)" },
+          { type: "exp", expIndex: 3, period: "Mar 2024 – Apr 2025", title: "Mid Software Engineer", org: "XP Inc" },
+          { type: "exp", expIndex: 4, period: "Apr 2025 – Oct 2026", title: "Senior Software Engineer", org: "CI&T Software S/A (Healthcare Education)" },
+          { type: "exp", expIndex: 5, period: "Nov 2026 – Present", title: "Senior Software Engineer / AI Engineer", org: "CI&T Software S/A (Food Industry)" }
+        ],
+        experiences: [
+          {
+            company: "Fitcard",
+            url: "https://www.fitcard.com.br/",
+            role: "Mid Software Engineer",
+            period: "December 2020 – May 2021",
+            technologies: [".Net/.Net Core", "C#", "Github", "jQuery", "HTML/CSS", "Javascript", ".Net Visual Basic", "Microsoft SQL Server"],
+            responsibilities: "Maintained and enhanced fleet control and payment management systems, collaborating with stakeholders to identify and implement functional and technical improvements that increased system efficiency and user satisfaction.",
+            projects: [
+              { name: "Fleet Management System", desc: "Delivered continuous maintenance and feature enhancements to the company's fleet control and payment management platform, ensuring system stability and introducing new capabilities to meet evolving business needs." }
+            ]
+          },
+          {
+            company: "CI&T Software S/A",
+            url: "https://ciandt.com/br/pt-br",
+            role: "Mid Software Engineer",
+            period: "June 2021 – December 2022",
+            technologies: [".Net/.Net Core", "C#", "Github", "Git", "Docker", "Kubernetes", "Apache Kafka", "Azure Pipelines", "Redis", "Github Actions", "Microsoft SQL Server", "Jira/Confluence", "Dynatrace", "Mongo DB", "Azure", "DDD/SOLID"],
+            responsibilities: "Designed and implemented enterprise-grade system integrations for one of Brazil's leading B2B retailers using Microsoft technology stack. Led technical planning, architecture decisions, and development efforts to ensure seamless data flow between disparate systems while maintaining high availability and performance standards.",
+            projects: [
+              { name: "Backend for Frontend (BFF) Architecture", desc: "Designed and developed a BFF layer to optimize data exchange between legacy systems and modern frontend applications, significantly reducing payload sizes and improving application performance and user experience." },
+              { name: "Partner Integration API Platform", desc: "Collaborated in the development of a next-generation API platform for partner integrations, improving scalability, security, and developer experience for the retailer's ecosystem." }
+            ]
+          },
+          {
+            company: "CI&T Software S/A",
+            url: "https://ciandt.com/br/pt-br",
+            role: "Mid Software Engineer",
+            period: "January 2023 – February 2024",
+            technologies: [".Net/.Net Core", "C#", "Angular", "Azure", "Cosmos DB", "Azure DevOps", "Git", "Bicep", "Azure Functions", "HTML/CSS", "Microsoft SQL Server", "Jira/Confluence"],
+            responsibilities: "Architected and delivered cloud-native solutions for a leading multinational coffee shop chain in the United Kingdom, leveraging Azure serverless technologies to build scalable, high-performance systems. Collaborated with cross-functional teams to translate business requirements into technical solutions while maintaining high code quality and system reliability standards.",
+            projects: [
+              { name: "IoT Remote Update System", desc: "Engineered a scalable remote update platform for coffee machines, enabling simultaneous software and firmware deployments across multiple devices with scheduled and on-demand capabilities, reducing maintenance costs and improving operational efficiency." },
+              { name: "Installation Process Automation", desc: "Redesigned and automated the coffee machine installation workflow, significantly reducing manual intervention and improving the user experience for installation technicians through streamlined processes." },
+              { name: "Legacy System Integration", desc: "Built a robust integration layer between legacy and modern systems to ensure seamless bi-directional data synchronization for machine telemetry and operational data." },
+              { name: "Design System Development", desc: "Contributed to the creation of a comprehensive Angular-based design system, establishing reusable components and UI standards to ensure consistency across applications." }
+            ]
+          },
+          {
+            company: "XP Inc",
+            url: "https://www.xpinc.com/",
+            role: "Mid Software Engineer",
+            period: "March 2024 – April 2025",
+            technologies: [".Net/.Net Core", "C#", "React", "Azure", "Cosmos DB", "Azure DevOps", "Git", "Azure Pipelines", "Dynatrace", "Microsoft SQL Server", "Kubernetes", "Docker", "Kafka", "Mongo DB", "Terraform", "DDD/SOLID"],
+            responsibilities: "Developed and maintained a high-throughput credit collection pipeline processing 30,000-40,000 daily messages for automated debt recovery notifications and collection actions. Ensured system reliability, performance optimization, and seamless integration with downstream services to maximize recovery rates.",
+            projects: [
+              { name: "Collection Agencies Integration", desc: "Designed and implemented a comprehensive integration solution enabling collection agencies to access portfolio data through both file-based transfers and RESTful APIs, streamlining third-party collection processes and improving operational efficiency." },
+              { name: "Pipeline Architecture Documentation", desc: "Conducted end-to-end analysis and documentation of critical collection pipeline journeys, identifying optimization opportunities and establishing clear visibility of system interdependencies for both technical and business stakeholders." }
+            ]
+          },
+          {
+            company: "CI&T Software S/A",
+            url: "https://ciandt.com/br/pt-br",
+            role: "Senior Software Engineer",
+            period: "April 2025 – October 2026",
+            technologies: [".Net/.Net Core", "C#", "Azure", "Postgres SQL", "Event Hub", "Aspnet MVC", "Razor/Blazor", "Jquery", "HTML/CSS", "Jira/Confluence", "Bitbucket", "Redis"],
+            responsibilities: "Lead the architecture, design, and implementation of new features for a healthcare education company's back office system, serving over 10,000 monthly active users. Drive technical decision-making, mentor team members, and spearhead modernization efforts to enhance system reliability, performance, and maintainability while ensuring alignment with business objectives.",
+            projects: [
+              { name: "Approval Workflow Refactoring", desc: "Architected and executed a comprehensive refactoring of the system's critical approval workflow module, improving code maintainability and user experience for event participant selection processes. Implemented best practices and design patterns to ensure scalability and reduce technical debt." }
+            ]
+          },
+          {
+            company: "CI&T Software S/A",
+            url: "https://ciandt.com/br/pt-br",
+            role: "Senior Software Engineer / AI Engineer",
+            period: "November 2026 – Present",
+            technologies: [".Net/.Net Core", "C#", "Spec Driven Development", "Azure DevOps", "React", "Azure", "Git", "Github", "Redis", "Cosmos DB", "Kubernetes", "Datadog"],
+            responsibilities: "Develop and maintain features for the operations management system of a major food-industry client, serving an average of 1,000 daily active users. The platform enables end-to-end management of operational demand and strict control over company-supplied food inventory, reducing waste and driving greater operational and financial efficiency.",
+            projects: []
+          }
+        ],
+        education: [
+          { title: "MBA: Full Cycle Architecture", meta: "FULL CYCLE LTDA · January 2023 – October 2024" },
+          { title: "Bachelor of Computer Science", meta: "Universidade Paulista · February 2015 – December 2018" }
+        ],
+        languages: [
+          { name: "Portuguese", level: "Native" },
+          { name: "English", level: "Advanced (C1)" }
+        ],
+        coreStack: [".NET / .NET Core", "C#", "Azure & Serverless", "Kubernetes & Docker", "Kafka & Event Hub", "Cosmos DB / SQL / MongoDB / Redis", "React & Angular", "Terraform & Bicep", "DDD / SOLID", "Spec Driven Development"]
+      },
+      pt: {
+        ui: {
+          prev: "← Anterior",
+          next: "Próximo →",
+          dark: "Escuro",
+          light: "Claro",
+          downloadPdf: "Baixar PDF",
+          pdfFile: "resume-pt-br.pdf",
+          pdfDownloadName: "Giovanni_Brunno_Previatti_Curriculo_PT.pdf",
+          coverEyebrow: "Apresentação de Carreira",
+          coverTitle: "Giovanni Brunno Previatti",
+          coverSubtitle: "Engenheiro de Software Sênior & AI Engineer — Construindo sistemas cloud-native e corporativos escaláveis",
+          statExpValue: "6",
+          statExpLabel: "Últimas Experiências Detalhadas (2020–Presente)",
+          statStartValue: "2015",
+          statStartLabel: "Início da Jornada Acadêmica e Profissional",
+          statLangValue: "C1 / Nativo",
+          statLangLabel: "Inglês Avançado & Português",
+          timelineEyebrow: "Linha do Tempo · Últimas 6 Experiências",
+          timelineTitle: "Linha do Tempo da Carreira",
+          timelineLead: "Nota: Esta linha do tempo considera apenas as minhas 6 últimas experiências profissionais (dez/2020–presente), junto aos marcos acadêmicos (2015–2024). Clique em qualquer experiência para ver os detalhes.",
+          clickHint: "Clique para ver detalhes →",
+          expPrefix: "Experiência Detalhada",
+          of: "de",
+          responsibilities: "Responsabilidades",
+          mainProjects: "Principais Projetos",
+          technologies: "Tecnologias",
+          eduEyebrow: "Formação & Competências",
+          eduTitle: "Formação Acadêmica, Idiomas e Stack",
+          eduLead: "Base sólida em Ciência da Computação aliada à especialização contínua em arquitetura.",
+          educationHeading: "Formação Acadêmica",
+          languagesHeading: "Idiomas",
+          stackHeading: "Principais Tecnologias",
+          closingEyebrow: "Contato",
+          closingTitle: "Obrigado",
+          closingLead: "Disponível para conversar sobre arquitetura de software, ecossistema .NET & Azure, sistemas distribuídos e engenharia orientada a IA."
+        },
+        contacts: [
+          { label: "(19) 9.9575-2118", href: "https://api.whatsapp.com/send?phone=5519995752118", icon: "📱" },
+          { label: "gpreviatt@gmail.com", href: "mailto:gpreviatt@gmail.com", icon: "✉️" },
+          { label: "LinkedIn", href: "https://www.linkedin.com/in/gpreviatti", icon: "💼" },
+          { label: "GitHub", href: "https://github.com/gpreviatti", icon: "💻" }
+        ],
+        timeline: [
+          { type: "edu", period: "Fev 2015 – Dez 2018", title: "Bacharelado em Ciência da Computação", org: "Universidade Paulista (UNIP)" },
+          { type: "exp", expIndex: 0, period: "Dez 2020 – Mai 2021", title: "Engenheiro de Software Pleno", org: "Fitcard" },
+          { type: "exp", expIndex: 1, period: "Jun 2021 – Dez 2022", title: "Engenheiro de Software Pleno", org: "CI&T Software S/A (Varejo B2B)" },
+          { type: "edu", period: "Jan 2023 – Out 2024", title: "MBA: Arquitetura Full Cycle", org: "FULL CYCLE LTDA" },
+          { type: "exp", expIndex: 2, period: "Jan 2023 – Fev 2024", title: "Engenheiro de Software Pleno", org: "CI&T Software S/A (Cafeterias Reino Unido / IoT)" },
+          { type: "exp", expIndex: 3, period: "Mar 2024 – Abr 2025", title: "Engenheiro de Software Pleno", org: "XP Inc" },
+          { type: "exp", expIndex: 4, period: "Abr 2025 – Out 2026", title: "Engenheiro de Software Sênior", org: "CI&T Software S/A (Educação em Saúde)" },
+          { type: "exp", expIndex: 5, period: "Nov 2026 – Presente", title: "Engenheiro de Software Sênior / AI Engineer", org: "CI&T Software S/A (Setor Alimentício)" }
+        ],
+        experiences: [
+          {
+            company: "Fitcard",
+            url: "https://www.fitcard.com.br/",
+            role: "Engenheiro de Software Pleno",
+            period: "Dezembro 2020 – Maio 2021",
+            technologies: [".Net/.Net Core", "C#", "Github", "jQuery", "HTML/CSS", "Javascript", ".Net Visual Basic", "Microsoft SQL Server"],
+            responsibilities: "Mantive e aprimorei sistemas de controle de frota e gerenciamento de pagamentos, colaborando com stakeholders para identificar e implementar melhorias funcionais e técnicas que aumentaram a eficiência do sistema e satisfação do usuário.",
+            projects: [
+              { name: "Sistema de Gerenciamento de Frota", desc: "Entreguei manutenção contínua e melhorias de funcionalidades na plataforma de controle de frota e gerenciamento de pagamentos da empresa, garantindo estabilidade do sistema e introduzindo novas capacidades para atender às necessidades de negócio em evolução." }
+            ]
+          },
+          {
+            company: "CI&T Software S/A",
+            url: "https://ciandt.com/br/pt-br",
+            role: "Engenheiro de Software Pleno",
+            period: "Junho 2021 – Dezembro 2022",
+            technologies: [".Net/.Net Core", "C#", "Github", "Git", "Docker", "Kubernetes", "Apache Kafka", "Azure Pipelines", "Redis", "Github Actions", "Microsoft SQL Server", "Jira/Confluence", "Dynatrace", "Mongo DB", "Azure", "DDD/SOLID"],
+            responsibilities: "Projetei e implementei integrações de sistemas de nível empresarial para um dos principais varejistas B2B do Brasil usando o stack de tecnologia Microsoft. Liderei planejamento técnico, decisões de arquitetura e esforços de desenvolvimento para garantir fluxo de dados perfeito entre sistemas díspares mantendo alta disponibilidade e padrões de performance.",
+            projects: [
+              { name: "Arquitetura Backend for Frontend (BFF)", desc: "Projetei e desenvolvi uma camada BFF para otimizar a troca de dados entre sistemas legados e aplicações frontend modernas, reduzindo significativamente o tamanho dos payloads e melhorando a performance da aplicação e experiência do usuário." },
+              { name: "Plataforma de APIs para Integração de Parceiros", desc: "Colaborei no desenvolvimento de uma plataforma de APIs de próxima geração para integrações de parceiros, melhorando escalabilidade, segurança e experiência do desenvolvedor para o ecossistema do varejista." }
+            ]
+          },
+          {
+            company: "CI&T Software S/A",
+            url: "https://ciandt.com/br/pt-br",
+            role: "Engenheiro de Software Pleno",
+            period: "Janeiro 2023 – Fevereiro 2024",
+            technologies: [".Net/.Net Core", "C#", "Angular", "Azure", "Cosmos DB", "Azure DevOps", "Git", "Bicep", "Azure Functions", "HTML/CSS", "Microsoft SQL Server", "Jira/Confluence"],
+            responsibilities: "Arquitetei e entreguei soluções cloud-native para uma grande rede multinacional de cafeterias no Reino Unido, aproveitando tecnologias serverless do Azure para construir sistemas escaláveis e de alta performance. Colaborei com equipes multifuncionais para traduzir requisitos de negócio em soluções técnicas mantendo alta qualidade de código e padrões de confiabilidade do sistema.",
+            projects: [
+              { name: "Sistema de Atualização Remota IoT", desc: "Desenvolvi uma plataforma escalável de atualização remota para máquinas de café, possibilitando deploys simultâneos de software e firmware em múltiplos dispositivos com capacidades agendadas e sob demanda, reduzindo custos de manutenção e melhorando a eficiência operacional." },
+              { name: "Automação do Processo de Instalação", desc: "Redesenhei e automatizei o fluxo de trabalho de instalação de máquinas de café, reduzindo significativamente a intervenção manual e melhorando a experiência do usuário para técnicos de instalação através de processos otimizados." },
+              { name: "Integração com Sistema Legado", desc: "Construí uma camada de integração robusta entre sistemas legados e modernos para garantir sincronização perfeita bidirecional de dados de telemetria e dados operacionais de máquinas." },
+              { name: "Desenvolvimento de Design System", desc: "Contribuí para a criação de um design system abrangente baseado em Angular, estabelecendo componentes reutilizáveis e padrões de UI para garantir consistência entre aplicações." }
+            ]
+          },
+          {
+            company: "XP Inc",
+            url: "https://www.xpinc.com/",
+            role: "Engenheiro de Software Pleno",
+            period: "Março 2024 – Abril 2025",
+            technologies: [".Net/.Net Core", "C#", "React", "Azure", "Cosmos DB", "Azure DevOps", "Git", "Azure Pipelines", "Dynatrace", "Microsoft SQL Server", "Kubernetes", "Docker", "Kafka", "Mongo DB", "Terraform", "DDD/SOLID"],
+            responsibilities: "Desenvolvi e mantive um pipeline de cobrança de alto volume processando 30.000-40.000 mensagens diárias para notificações automatizadas de recuperação de crédito e ações de cobrança. Garanti confiabilidade do sistema, otimização de desempenho e integração perfeita com serviços downstream para maximizar taxas de recuperação.",
+            projects: [
+              { name: "Integração com Agências de Cobrança", desc: "Projetei e implementei uma solução de integração abrangente permitindo que agências de cobrança acessem dados de carteira através de transferências de arquivos e APIs RESTful, otimizando processos de cobrança de terceiros e melhorando a eficiência operacional." },
+              { name: "Documentação da Arquitetura do Pipeline", desc: "Conduzi análise e documentação end-to-end de jornadas críticas do pipeline de cobrança, identificando oportunidades de otimização e estabelecendo visibilidade clara das interdependências do sistema para stakeholders técnicos e de negócio." }
+            ]
+          },
+          {
+            company: "CI&T Software S/A",
+            url: "https://ciandt.com/br/pt-br",
+            role: "Engenheiro de Software Sênior",
+            period: "Abril 2025 – Outubro 2026",
+            technologies: [".Net/.Net Core", "C#", "Azure", "Postgres SQL", "Event Hub", "Aspnet MVC", "Razor/Blazor", "Jquery", "HTML/CSS", "Jira/Confluence", "Bitbucket", "Redis"],
+            responsibilities: "Liderar a arquitetura, design e implementação de novas funcionalidades para o sistema de back office de uma empresa de educação em saúde, atendendo mais de 10.000 usuários ativos mensais. Conduzir decisões técnicas, mentorar membros da equipe e liderar esforços de modernização para melhorar a confiabilidade, desempenho e manutenibilidade do sistema, garantindo alinhamento com os objetivos de negócio.",
+            projects: [
+              { name: "Refatoração do Workflow de Aprovação", desc: "Arquitetei e executei uma refatoração abrangente do módulo crítico de workflow de aprovação do sistema, melhorando a manutenibilidade do código e a experiência do usuário nos processos de seleção de participantes de eventos. Implementei melhores práticas e design patterns para garantir escalabilidade e reduzir débito técnico." }
+            ]
+          },
+          {
+            company: "CI&T Software S/A",
+            url: "https://ciandt.com/br/pt-br",
+            role: "Engenheiro de Software Sênior / AI Engineer",
+            period: "Novembro 2026 – Presente",
+            technologies: [".Net/.Net Core", "C#", "Spec Driven Development", "Azure DevOps", "React", "Azure", "Git", "Github", "Redis", "Cosmos DB", "Kubernetes", "Datadog"],
+            responsibilities: "Desenvolver e manter funcionalidades para o sistema de gestão operacional de um grande cliente do setor alimentício, atendendo em média 1.000 usuários diários. A solução permite o gerenciamento completo da demanda operacional e o controle rigoroso dos insumos e alimentos fornecidos pela empresa, reduzindo desperdícios e impulsionando a eficiência operacional e financeira.",
+            projects: []
+          }
+        ],
+        education: [
+          { title: "MBA: Arquitetura Full Cycle", meta: "FULL CYCLE LTDA · Janeiro 2023 – Outubro 2024" },
+          { title: "Bacharelado em Ciência da Computação", meta: "Universidade Paulista · Fevereiro 2015 – Dezembro 2018" }
+        ],
+        languages: [
+          { name: "Português", level: "Nativo" },
+          { name: "Inglês", level: "Avançado (C1)" }
+        ],
+        coreStack: [".NET / .NET Core", "C#", "Azure & Serverless", "Kubernetes & Docker", "Kafka & Event Hub", "Cosmos DB / SQL / MongoDB / Redis", "React & Angular", "Terraform & Bicep", "DDD / SOLID", "Spec Driven Development"]
+      }
+    };
+
+    const PT_TIMEZONES = new Set([
+      "America/Sao_Paulo", "America/Fortaleza", "America/Recife", "America/Bahia",
+      "America/Belem", "America/Manaus", "America/Cuiaba", "America/Porto_Velho",
+      "America/Boa_Vista", "America/Rio_Branco", "America/Campo_Grande",
+      "America/Maceio", "America/Araguaina", "America/Noronha", "Atlantic/Azores",
+      "Europe/Lisbon"
+    ]);
+
+    function detectInitialLanguage() {
+      const saved = localStorage.getItem("resume_presentation_lang");
+      if (saved === "en" || saved === "pt") return saved;
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        if (tz && PT_TIMEZONES.has(tz)) return "pt";
+        const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+        if (langs.some(l => l.toLowerCase().startsWith("pt"))) return "pt";
+      } catch (_) {}
+      return "en";
+    }
+
+    function detectInitialTheme() {
+      const saved = localStorage.getItem("resume_presentation_theme");
+      if (saved === "light" || saved === "dark") return saved;
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) return "dark";
+      return "light";
+    }
+
+    let currentLang = detectInitialLanguage();
+    let currentTheme = detectInitialTheme();
+    let currentSlide = 0;
+    const TOTAL_SLIDES = 10; // Cover + Timeline + 6 Experiences + Edu/Stack + Closing
+
+    function renderSlides() {
+      const d = DATA[currentLang];
+      const deck = document.getElementById("deck");
+
+      const contactHtml = d.contacts.map(c =>
+        `<a class="contact-chip" href="${c.href}" target="_blank" rel="noopener noreferrer"><span>${c.icon}</span><span>${c.label}</span></a>`
+      ).join("");
+
+      const coverSlide = `
+        <section class="slide ${currentSlide === 0 ? "active" : ""}" data-index="0">
+          <div class="slide-inner">
+            <span class="eyebrow">${d.ui.coverEyebrow}</span>
+            <h1 class="hero-title">${d.ui.coverTitle}</h1>
+            <p class="hero-subtitle">${d.ui.coverSubtitle}</p>
+            <div class="contact-grid">${contactHtml}</div>
+            <div class="hero-stats">
+              <div class="stat-card">
+                <div class="stat-value">${d.ui.statExpValue}</div>
+                <div class="stat-label">${d.ui.statExpLabel}</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">${d.ui.statStartValue}</div>
+                <div class="stat-label">${d.ui.statStartLabel}</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">${d.ui.statLangValue}</div>
+                <div class="stat-label">${d.ui.statLangLabel}</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+
+      const timelineItemsHtml = d.timeline.map(item => {
+        const isClickable = item.type === "exp";
+        const jumpAttr = isClickable ? `data-jump="${2 + item.expIndex}"` : "";
+        return `
+          <div class="timeline-item ${item.type} ${isClickable ? "clickable" : ""}" ${jumpAttr}>
+            <div class="timeline-dot"></div>
+            <div>
+              <div class="timeline-period">${item.period}</div>
+              <div class="timeline-role">${item.title}</div>
+              <div class="timeline-org">${item.org}</div>
+              ${isClickable ? `<div class="timeline-hint">${d.ui.clickHint}</div>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const timelineSlide = `
+        <section class="slide ${currentSlide === 1 ? "active" : ""}" data-index="1">
+          <div class="slide-inner">
+            <span class="eyebrow">${d.ui.timelineEyebrow}</span>
+            <h2 class="section-title">${d.ui.timelineTitle}</h2>
+            <p class="section-lead">${d.ui.timelineLead}</p>
+            <div class="timeline-wrapper">${timelineItemsHtml}</div>
+          </div>
+        </section>
+      `;
+
+      const expSlides = d.experiences.map((exp, idx) => {
+        const slideIdx = 2 + idx;
+        const projectsHtml = exp.projects.length
+          ? `
+            <div class="exp-block-title">${d.ui.mainProjects}</div>
+            <div class="project-list">
+              ${exp.projects.map(p => `<div class="project-item"><strong>${p.name}:</strong> ${p.desc}</div>`).join("")}
+            </div>
+          `
+          : "";
+
+        const techHtml = exp.technologies.map(t => `<span class="tech-tag">${t}</span>`).join("");
+
+        return `
+          <section class="slide ${currentSlide === slideIdx ? "active" : ""}" data-index="${slideIdx}">
+            <div class="slide-inner card">
+              <div class="exp-header">
+                <div>
+                  <span class="eyebrow">${d.ui.expPrefix} ${idx + 1} ${d.ui.of} ${d.experiences.length}</span>
+                  <h2 class="exp-company"><a href="${exp.url}" target="_blank" rel="noopener noreferrer">${exp.company}</a></h2>
+                  <div class="exp-role">${exp.role}</div>
+                </div>
+                <div class="exp-period-badge">${exp.period}</div>
+              </div>
+              <div class="exp-grid">
+                <div>
+                  <div class="exp-block-title">${d.ui.responsibilities}</div>
+                  <p class="exp-text">${exp.responsibilities}</p>
+                  ${projectsHtml}
+                </div>
+                <div>
+                  <div class="exp-block-title">${d.ui.technologies}</div>
+                  <div class="tech-tags">${techHtml}</div>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      const eduSlide = `
+        <section class="slide ${currentSlide === 8 ? "active" : ""}" data-index="8">
+          <div class="slide-inner">
+            <span class="eyebrow">${d.ui.eduEyebrow}</span>
+            <h2 class="section-title">${d.ui.eduTitle}</h2>
+            <p class="section-lead">${d.ui.eduLead}</p>
+            <div class="two-col">
+              <div class="card">
+                <div class="exp-block-title">${d.ui.educationHeading}</div>
+                ${d.education.map(e => `
+                  <div class="edu-item">
+                    <div class="edu-title">${e.title}</div>
+                    <div class="edu-meta">${e.meta}</div>
+                  </div>
+                `).join("")}
+                <div class="exp-block-title" style="margin-top: 20px;">${d.ui.languagesHeading}</div>
+                ${d.languages.map(l => `
+                  <div class="edu-item">
+                    <div class="edu-title">${l.name}</div>
+                    <div class="edu-meta">${l.level}</div>
+                  </div>
+                `).join("")}
+              </div>
+              <div class="card">
+                <div class="exp-block-title">${d.ui.stackHeading}</div>
+                <div class="tech-tags">
+                  ${d.coreStack.map(s => `<span class="tech-tag">${s}</span>`).join("")}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+
+      const closingSlide = `
+        <section class="slide ${currentSlide === 9 ? "active" : ""}" data-index="9">
+          <div class="slide-inner card" style="text-align: center; padding: 48px 28px;">
+            <span class="eyebrow">${d.ui.closingEyebrow}</span>
+            <h2 class="hero-title" style="font-size: clamp(2rem, 4vw, 3rem);">${d.ui.closingTitle}</h2>
+            <p class="section-lead" style="max-width: 620px; margin: 0 auto 28px;">${d.ui.closingLead}</p>
+            <div class="contact-grid" style="justify-content: center; margin-bottom: 0;">${contactHtml}</div>
+          </div>
+        </section>
+      `;
+
+      deck.innerHTML = coverSlide + timelineSlide + expSlides + eduSlide + closingSlide;
+
+      deck.querySelectorAll("[data-jump]").forEach(el => {
+        el.addEventListener("click", () => goToSlide(Number(el.dataset.jump)));
+      });
+
+      updateChrome();
+    }
+
+    function updateChrome() {
+      const d = DATA[currentLang];
+      document.documentElement.lang = currentLang === "pt" ? "pt-BR" : "en";
+      document.documentElement.setAttribute("data-theme", currentTheme);
+
+      document.getElementById("btn-lang-en").classList.toggle("active", currentLang === "en");
+      document.getElementById("btn-lang-pt").classList.toggle("active", currentLang === "pt");
+
+      document.getElementById("theme-icon").textContent = currentTheme === "dark" ? "☀️" : "🌙";
+      document.getElementById("theme-label").textContent = currentTheme === "dark" ? d.ui.light : d.ui.dark;
+      const pdfLink = document.getElementById("btn-pdf");
+      pdfLink.href = d.ui.pdfFile;
+      pdfLink.setAttribute("download", d.ui.pdfDownloadName);
+      document.getElementById("pdf-label").textContent = d.ui.downloadPdf;
+
+      const prevBtn = document.getElementById("btn-prev");
+      const nextBtn = document.getElementById("btn-next");
+      prevBtn.textContent = d.ui.prev;
+      nextBtn.textContent = d.ui.next;
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === TOTAL_SLIDES - 1;
+
+      document.getElementById("slide-counter").textContent = `${currentSlide + 1} / ${TOTAL_SLIDES}`;
+      document.getElementById("progress-fill").style.width = `${((currentSlide + 1) / TOTAL_SLIDES) * 100}%`;
+
+      const dotsContainer = document.getElementById("slide-dots");
+      dotsContainer.innerHTML = Array.from({ length: TOTAL_SLIDES }, (_, i) =>
+        `<button class="dot ${i === currentSlide ? "active" : ""}" type="button" aria-label="Slide ${i + 1}" data-dot="${i}"></button>`
+      ).join("");
+      dotsContainer.querySelectorAll(".dot").forEach(dot => {
+        dot.addEventListener("click", () => goToSlide(Number(dot.dataset.dot)));
+      });
+    }
+
+    function goToSlide(index) {
+      currentSlide = Math.max(0, Math.min(TOTAL_SLIDES - 1, index));
+      document.querySelectorAll(".slide").forEach((s, i) => s.classList.toggle("active", i === currentSlide));
+      updateChrome();
+    }
+
+    document.getElementById("btn-prev").addEventListener("click", () => goToSlide(currentSlide - 1));
+    document.getElementById("btn-next").addEventListener("click", () => goToSlide(currentSlide + 1));
+
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      currentTheme = currentTheme === "light" ? "dark" : "light";
+      localStorage.setItem("resume_presentation_theme", currentTheme);
+      updateChrome();
+    });
+
+    document.getElementById("btn-lang-en").addEventListener("click", () => {
+      currentLang = "en";
+      localStorage.setItem("resume_presentation_lang", "en");
+      renderSlides();
+    });
+
+    document.getElementById("btn-lang-pt").addEventListener("click", () => {
+      currentLang = "pt";
+      localStorage.setItem("resume_presentation_lang", "pt");
+      renderSlides();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
+        if (e.key === " ") e.preventDefault();
+        goToSlide(currentSlide + 1);
+      } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+        goToSlide(currentSlide - 1);
+      } else if (e.key === "Home") {
+        goToSlide(0);
+      } else if (e.key === "End") {
+        goToSlide(TOTAL_SLIDES - 1);
+      }
+    });
+
+    renderSlides();
+  </script>
+</body>
+</html>
