@@ -168,6 +168,7 @@
       position: relative;
       width: 100%;
       height: 100vh;
+      height: 100dvh;
       padding-top: 63px;
       padding-bottom: 68px;
     }
@@ -184,6 +185,8 @@
       transform: translateY(16px) scale(0.99);
       transition: opacity 0.32s ease, transform 0.32s ease;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
     }
 
     .slide.active {
@@ -587,11 +590,69 @@
     }
 
     @media (max-width: 860px) {
-      .slide { padding: 20px; }
+      .slide {
+        align-items: flex-start;
+        padding: 18px 18px 32px;
+      }
+      .slide-inner {
+        margin: 0 auto;
+      }
+      .card {
+        padding: 18px;
+      }
       .exp-grid, .timeline-wrapper, .two-col {
         grid-template-columns: 1fr;
       }
       .slide-dots { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        height: 56px;
+        padding: 0 12px;
+      }
+      .progress-track {
+        top: 56px;
+      }
+      .brand {
+        font-size: 0.82rem;
+        gap: 6px;
+        min-width: 0;
+      }
+      .brand span:last-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-width: 115px;
+      }
+      .controls {
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .btn-pill {
+        height: 30px;
+        padding: 0 9px;
+        font-size: 0.75rem;
+        gap: 4px;
+      }
+      .lang-btn {
+        padding: 4px 8px;
+        font-size: 0.72rem;
+      }
+      .slide {
+        inset: 59px 0 calc(60px + env(safe-area-inset-bottom, 0px)) 0;
+        padding: 14px 14px 28px;
+      }
+      .bottombar {
+        height: auto;
+        min-height: 58px;
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      }
+      .nav-btn {
+        height: 36px;
+        padding: 0 12px;
+        font-size: 0.82rem;
+      }
     }
 
     @media print {
