@@ -545,6 +545,108 @@
       color: var(--text);
     }
 
+    /* Personal Projects Slide */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 14px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      color: var(--text);
+      transition: all 0.2s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .project-card-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .project-card-header .icon {
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .project-card:hover .project-card-header .icon {
+      color: var(--accent-text);
+    }
+
+    .project-name {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .project-desc {
+      flex: 1;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .project-lang {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .project-lang-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .project-card:hover .project-link {
+      color: var(--accent-text);
+    }
+
+    .project-link .icon {
+      width: 13px;
+      height: 13px;
+    }
+
     /* Education & Stack Slide */
     .two-col {
       display: grid;
@@ -788,7 +890,9 @@
       moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
       sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
       "arrow-left": '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
-      "arrow-right": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>'
+      "arrow-right": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+      folder: '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+      "external-link": '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'
     };
 
     function icon(name) {
@@ -835,6 +939,10 @@
           educationHeading: "Education",
           languagesHeading: "Languages",
           stackHeading: "Core Technology Stack",
+          projectsEyebrow: "Personal Projects · Pinned on GitHub",
+          projectsTitle: "Personal Projects",
+          projectsLead: "A selection of pinned repositories — architecture studies, benchmarks and tooling for the .NET ecosystem.",
+          viewOnGithub: "View on GitHub",
           closingEyebrow: "Let's Connect",
           closingTitle: "Thank You",
           closingLead: "Open to discussing software architecture, .NET & Azure ecosystems, distributed systems, and AI-driven engineering."
@@ -934,7 +1042,15 @@
           { name: "Portuguese", level: "Native" },
           { name: "English", level: "Advanced (C1)" }
         ],
-        coreStack: [".NET / .NET Core", "C#", "Azure & Serverless", "Kubernetes & Docker", "Kafka & Event Hub", "Cosmos DB / SQL / MongoDB / Redis", "React & Angular", "Terraform & Bicep", "DDD / SOLID", "Spec Driven Development"]
+        coreStack: [".NET / .NET Core", "C#", "Azure & Serverless", "Kubernetes & Docker", "Kafka & Event Hub", "Cosmos DB / SQL / MongoDB / Redis", "React & Angular", "Terraform & Bicep", "DDD / SOLID", "Spec Driven Development"],
+        projects: [
+          { name: "hexagonal-solution-template", url: "https://github.com/gpreviatti/hexagonal-solution-template", language: "C#", desc: "A .NET solution template for projects based on Hexagonal Architecture and best practices." },
+          { name: "benchmarks-dotnet", url: "https://github.com/gpreviatti/benchmarks-dotnet", language: "C#", desc: "Benchmark project comparing different .NET libraries." },
+          { name: "ProEventos", url: "https://github.com/gpreviatti/ProEventos", language: "C#", desc: "Events management side project built with Angular, .NET, SQL Server, Kubernetes and more." },
+          { name: "dotnet-api-with-keycloak", url: "https://github.com/gpreviatti/dotnet-api-with-keycloak", language: "C#", desc: "Proof of concept for authentication and authorization in .NET with Keycloak." },
+          { name: "github-copilot-tools", url: "https://github.com/gpreviatti/github-copilot-tools", language: "", desc: "Prompts, instructions and models to use with GitHub Copilot inside the project folder." },
+          { name: "github-actions-templates", url: "https://github.com/gpreviatti/github-actions-templates", language: "", desc: "A simple repository to store reusable GitHub Actions workflow templates." }
+        ]
       },
       pt: {
         ui: {
@@ -969,6 +1085,10 @@
           educationHeading: "Formação Acadêmica",
           languagesHeading: "Idiomas",
           stackHeading: "Principais Tecnologias",
+          projectsEyebrow: "Projetos Pessoais · Fixados no GitHub",
+          projectsTitle: "Projetos Pessoais",
+          projectsLead: "Uma seleção de repositórios fixados — estudos de arquitetura, benchmarks e ferramentas para o ecossistema .NET.",
+          viewOnGithub: "Ver no GitHub",
           closingEyebrow: "Contato",
           closingTitle: "Obrigado",
           closingLead: "Disponível para conversar sobre arquitetura de software, ecossistema .NET & Azure, sistemas distribuídos e engenharia orientada a IA."
@@ -1068,7 +1188,15 @@
           { name: "Português", level: "Nativo" },
           { name: "Inglês", level: "Avançado (C1)" }
         ],
-        coreStack: [".NET / .NET Core", "C#", "Azure & Serverless", "Kubernetes & Docker", "Kafka & Event Hub", "Cosmos DB / SQL / MongoDB / Redis", "React & Angular", "Terraform & Bicep", "DDD / SOLID", "Spec Driven Development"]
+        coreStack: [".NET / .NET Core", "C#", "Azure & Serverless", "Kubernetes & Docker", "Kafka & Event Hub", "Cosmos DB / SQL / MongoDB / Redis", "React & Angular", "Terraform & Bicep", "DDD / SOLID", "Spec Driven Development"],
+        projects: [
+          { name: "hexagonal-solution-template", url: "https://github.com/gpreviatti/hexagonal-solution-template", language: "C#", desc: "Template de solução .NET para projetos baseados em Arquitetura Hexagonal e boas práticas." },
+          { name: "benchmarks-dotnet", url: "https://github.com/gpreviatti/benchmarks-dotnet", language: "C#", desc: "Projeto de benchmarks comparando diferentes bibliotecas .NET." },
+          { name: "ProEventos", url: "https://github.com/gpreviatti/ProEventos", language: "C#", desc: "Projeto pessoal de gestão de eventos com Angular, .NET, SQL Server, Kubernetes e mais." },
+          { name: "dotnet-api-with-keycloak", url: "https://github.com/gpreviatti/dotnet-api-with-keycloak", language: "C#", desc: "Prova de conceito de autenticação e autorização em .NET com Keycloak." },
+          { name: "github-copilot-tools", url: "https://github.com/gpreviatti/github-copilot-tools", language: "", desc: "Prompts, instruções e modelos para usar com o GitHub Copilot dentro da pasta do projeto." },
+          { name: "github-actions-templates", url: "https://github.com/gpreviatti/github-actions-templates", language: "", desc: "Repositório simples para armazenar templates reutilizáveis de workflows do GitHub Actions." }
+        ]
       }
     };
 
@@ -1102,7 +1230,7 @@
     let currentLang = detectInitialLanguage();
     let currentTheme = detectInitialTheme();
     let currentSlide = 0;
-    const TOTAL_SLIDES = 10; // Cover + Timeline + 6 Experiences + Edu/Stack + Closing
+    const TOTAL_SLIDES = 11; // Cover + Timeline + 6 Experiences + Edu/Stack + Projects + Closing
 
     function renderSlides() {
       const d = DATA[currentLang];
@@ -1238,8 +1366,30 @@
         </section>
       `;
 
-      const closingSlide = `
+      const projectsSlide = `
         <section class="slide ${currentSlide === 9 ? "active" : ""}" data-index="9">
+          <div class="slide-inner">
+            <span class="eyebrow">${d.ui.projectsEyebrow}</span>
+            <h2 class="section-title">${d.ui.projectsTitle}</h2>
+            <p class="section-lead">${d.ui.projectsLead}</p>
+            <div class="projects-grid">
+              ${d.projects.map(p => `
+                <a class="project-card" href="${p.url}" target="_blank" rel="noopener noreferrer">
+                  <div class="project-card-header">${icon("folder")}<span class="project-name">${p.name}</span></div>
+                  <p class="project-desc">${p.desc}</p>
+                  <div class="project-meta">
+                    ${p.language ? `<span class="project-lang"><span class="project-lang-dot"></span>${p.language}</span>` : ""}
+                    <span class="project-link">${d.ui.viewOnGithub}${icon("external-link")}</span>
+                  </div>
+                </a>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+      `;
+
+      const closingSlide = `
+        <section class="slide ${currentSlide === 10 ? "active" : ""}" data-index="10">
           <div class="slide-inner card" style="text-align: center; padding: 48px 28px;">
             <span class="eyebrow">${d.ui.closingEyebrow}</span>
             <h2 class="hero-title" style="font-size: clamp(2rem, 4vw, 3rem);">${d.ui.closingTitle}</h2>
@@ -1249,7 +1399,7 @@
         </section>
       `;
 
-      deck.innerHTML = coverSlide + timelineSlide + expSlides + eduSlide + closingSlide;
+      deck.innerHTML = coverSlide + timelineSlide + expSlides + eduSlide + projectsSlide + closingSlide;
 
       deck.querySelectorAll("[data-jump]").forEach(el => {
         el.addEventListener("click", () => goToSlide(Number(el.dataset.jump)));
