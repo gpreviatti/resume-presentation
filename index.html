@@ -13,10 +13,10 @@
       --text-muted: #525252;
       --text-soft: #737373;
       --border: #e5e5e5;
-      --accent: #171717;
-      --accent-foreground: #fafafa;
-      --accent-soft: #f5f5f5;
-      --accent-text: #171717;
+      --accent: #0071e3;
+      --accent-foreground: #ffffff;
+      --accent-soft: rgba(0, 113, 227, 0.1);
+      --accent-text: #0071e3;
       --edu-accent: #525252;
       --edu-soft: #f5f5f5;
       --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.06);
@@ -32,10 +32,10 @@
       --text-muted: #a1a1a1;
       --text-soft: #737373;
       --border: #262626;
-      --accent: #fafafa;
-      --accent-foreground: #171717;
-      --accent-soft: #262626;
-      --accent-text: #fafafa;
+      --accent: #2997ff;
+      --accent-foreground: #0a0a0a;
+      --accent-soft: rgba(41, 151, 255, 0.14);
+      --accent-text: #2997ff;
       --edu-accent: #a1a1a1;
       --edu-soft: #262626;
       --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.4), 0 1px 2px -1px rgba(0, 0, 0, 0.3);
@@ -48,12 +48,12 @@
     }
 
     html, body {
-      height: 100%;
+      min-height: 100%;
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       transition: background var(--transition), color var(--transition);
-      overflow: hidden;
+      overflow-x: hidden;
     }
 
     a {
@@ -81,18 +81,6 @@
     }
 
     .btn-pill .icon {
-      width: 16px;
-      height: 16px;
-    }
-
-    .nav-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .nav-btn .icon {
       width: 16px;
       height: 16px;
     }
@@ -223,40 +211,38 @@
     .progress-fill {
       height: 100%;
       background: var(--accent);
-      width: 10%;
-      transition: width 0.35s ease;
+      width: 0;
+      transition: width 0.12s linear;
     }
 
-    /* Deck Container */
+    /* Scrolling sections */
     .deck {
-      position: relative;
       width: 100%;
-      height: 100vh;
-      height: 100dvh;
       padding-top: 63px;
-      padding-bottom: 68px;
     }
 
     .slide {
-      position: absolute;
-      inset: 63px 0 68px 0;
-      padding: 28px 48px;
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
+      min-height: calc(100vh - 63px);
+      min-height: calc(100dvh - 63px);
+      padding: 64px 220px 64px 56px;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 63px;
       opacity: 0;
-      pointer-events: none;
-      transform: translateY(16px) scale(0.99);
-      transition: opacity 0.32s ease, transform 0.32s ease;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior: contain;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .slide.active {
+    .slide.in-view {
       opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0) scale(1);
+      transform: none;
+    }
+
+    .slide:last-child {
+      border-bottom: none;
     }
 
     .slide-inner {
@@ -573,86 +559,95 @@
       color: var(--text-muted);
     }
 
-    /* Bottom Navigation */
-    .bottombar {
+    /* Side Navigation */
+    .side-nav {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 68px;
-      padding: 0 24px;
+      top: 50%;
+      right: 28px;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px;
+      border-radius: 14px;
+      z-index: 40;
+    }
+
+    .side-nav-item {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      z-index: 50;
-    }
-
-    .nav-buttons {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .nav-btn {
-      height: 38px;
-      padding: 0 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--text);
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .nav-btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-foreground);
-    }
-
-    .nav-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .slide-dots {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
+      gap: 9px;
+      width: 100%;
+      padding: 6px 8px;
       border: none;
-      background: var(--border);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .dot.active {
-      width: 22px;
-      background: var(--accent);
-    }
-
-    .counter {
-      font-size: 0.84rem;
-      font-weight: 600;
+      border-radius: 8px;
+      background: transparent;
       color: var(--text-soft);
-      min-width: 64px;
-      text-align: right;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: left;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .side-nav-item:hover {
+      color: var(--text);
+      background: var(--bg-subtle);
+    }
+
+    .side-nav-item.active {
+      color: var(--accent-text);
+      background: var(--accent-soft);
+    }
+
+    .side-nav-track {
+      width: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .side-nav-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--text-soft);
+      opacity: 0.55;
+      transition: all 0.25s ease;
+    }
+
+    .side-nav-item:hover .side-nav-dot {
+      opacity: 1;
+    }
+
+    .side-nav-item.active .side-nav-dot {
+      width: 18px;
+      background: var(--accent);
+      opacity: 1;
+    }
+
+    @media (max-width: 1180px) {
+      .slide {
+        padding-right: 84px;
+      }
+      .side-nav {
+        right: 16px;
+      }
+      .side-nav-item {
+        padding: 6px;
+      }
+      .side-nav-label {
+        display: none;
+      }
     }
 
     @media (max-width: 860px) {
       .slide {
         align-items: flex-start;
-        padding: 18px 18px 32px;
+        padding: 40px 70px 40px 18px;
       }
       .slide-inner {
         margin: 0 auto;
@@ -663,7 +658,6 @@
       .exp-grid, .timeline-wrapper, .two-col {
         grid-template-columns: 1fr;
       }
-      .slide-dots { display: none; }
     }
 
     @media (max-width: 600px) {
@@ -700,18 +694,22 @@
         font-size: 0.72rem;
       }
       .slide {
-        inset: 59px 0 calc(60px + env(safe-area-inset-bottom, 0px)) 0;
-        padding: 14px 14px 28px;
+        padding: 28px 50px 28px 14px;
       }
-      .bottombar {
-        height: auto;
-        min-height: 58px;
-        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      .side-nav {
+        right: 6px;
+        padding: 6px;
       }
-      .nav-btn {
-        height: 36px;
-        padding: 0 12px;
-        font-size: 0.82rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .progress-fill {
+        transition: none;
       }
     }
 
@@ -721,13 +719,13 @@
         print-color-adjust: exact;
       }
       html, body { overflow: visible; height: auto; }
-      .topbar, .bottombar, .progress-track { display: none; }
+      .topbar, .side-nav, .progress-track { display: none; }
       .deck { padding: 0; height: auto; }
       .slide {
-        position: static;
         opacity: 1;
-        pointer-events: auto;
         transform: none;
+        min-height: 0;
+        border-bottom: none;
         page-break-after: always;
         break-after: page;
         padding: 20px 0;
@@ -768,14 +766,7 @@
 
   <main class="deck" id="deck"></main>
 
-  <footer class="bottombar">
-    <div class="nav-buttons">
-      <button class="nav-btn" id="btn-prev" type="button"></button>
-      <button class="nav-btn primary" id="btn-next" type="button"></button>
-    </div>
-    <div class="slide-dots" id="slide-dots"></div>
-    <div class="counter" id="slide-counter"></div>
-  </footer>
+  <nav class="side-nav" id="side-nav" aria-label="Section navigation"></nav>
 
   <script>
     /* Lucide icon paths (https://lucide.dev) — same defaults shadcn/ui uses */
@@ -804,9 +795,8 @@
     const DATA = {
       en: {
         ui: {
-          prev: "Previous",
-          next: "Next",
           dark: "Dark",
+          light: "Light",
           light: "Light",
           downloadPdf: "Download PDF",
           pdfFile: "resume-en-us.pdf",
@@ -835,6 +825,11 @@
           educationHeading: "Education",
           languagesHeading: "Languages",
           stackHeading: "Core Technology Stack",
+          navAria: "Section navigation",
+          navHome: "Home",
+          navTimeline: "Timeline",
+          navBackground: "Background",
+          navContact: "Contact",
           closingEyebrow: "Let's Connect",
           closingTitle: "Thank You",
           closingLead: "Open to discussing software architecture, .NET & Azure ecosystems, distributed systems, and AI-driven engineering."
@@ -938,9 +933,8 @@
       },
       pt: {
         ui: {
-          prev: "Anterior",
-          next: "Próximo",
           dark: "Escuro",
+          light: "Claro",
           light: "Claro",
           downloadPdf: "Baixar PDF",
           pdfFile: "resume-pt-br.pdf",
@@ -969,6 +963,11 @@
           educationHeading: "Formação Acadêmica",
           languagesHeading: "Idiomas",
           stackHeading: "Principais Tecnologias",
+          navAria: "Navegação das seções",
+          navHome: "Início",
+          navTimeline: "Trajetória",
+          navBackground: "Formação",
+          navContact: "Contato",
           closingEyebrow: "Contato",
           closingTitle: "Obrigado",
           closingLead: "Disponível para conversar sobre arquitetura de software, ecossistema .NET & Azure, sistemas distribuídos e engenharia orientada a IA."
@@ -1101,8 +1100,7 @@
 
     let currentLang = detectInitialLanguage();
     let currentTheme = detectInitialTheme();
-    let currentSlide = 0;
-    const TOTAL_SLIDES = 10; // Cover + Timeline + 6 Experiences + Edu/Stack + Closing
+    let revealObserver = null;
 
     function renderSlides() {
       const d = DATA[currentLang];
@@ -1113,7 +1111,7 @@
       ).join("");
 
       const coverSlide = `
-        <section class="slide ${currentSlide === 0 ? "active" : ""}" data-index="0">
+        <section class="slide" id="slide-0" data-index="0">
           <div class="slide-inner">
             <span class="eyebrow">${d.ui.coverEyebrow}</span>
             <h1 class="hero-title">${d.ui.coverTitle}</h1>
@@ -1154,7 +1152,7 @@
       }).join("");
 
       const timelineSlide = `
-        <section class="slide ${currentSlide === 1 ? "active" : ""}" data-index="1">
+        <section class="slide" id="slide-1" data-index="1">
           <div class="slide-inner">
             <span class="eyebrow">${d.ui.timelineEyebrow}</span>
             <h2 class="section-title">${d.ui.timelineTitle}</h2>
@@ -1178,7 +1176,7 @@
         const techHtml = exp.technologies.map(t => `<span class="tech-tag">${t}</span>`).join("");
 
         return `
-          <section class="slide ${currentSlide === slideIdx ? "active" : ""}" data-index="${slideIdx}">
+          <section class="slide" id="slide-${slideIdx}" data-index="${slideIdx}">
             <div class="slide-inner card">
               <div class="exp-header">
                 <div>
@@ -1205,7 +1203,7 @@
       }).join("");
 
       const eduSlide = `
-        <section class="slide ${currentSlide === 8 ? "active" : ""}" data-index="8">
+        <section class="slide" id="slide-8" data-index="8">
           <div class="slide-inner">
             <span class="eyebrow">${d.ui.eduEyebrow}</span>
             <h2 class="section-title">${d.ui.eduTitle}</h2>
@@ -1239,7 +1237,7 @@
       `;
 
       const closingSlide = `
-        <section class="slide ${currentSlide === 9 ? "active" : ""}" data-index="9">
+        <section class="slide" id="slide-9" data-index="9">
           <div class="slide-inner card" style="text-align: center; padding: 48px 28px;">
             <span class="eyebrow">${d.ui.closingEyebrow}</span>
             <h2 class="hero-title" style="font-size: clamp(2rem, 4vw, 3rem);">${d.ui.closingTitle}</h2>
@@ -1252,10 +1250,109 @@
       deck.innerHTML = coverSlide + timelineSlide + expSlides + eduSlide + closingSlide;
 
       deck.querySelectorAll("[data-jump]").forEach(el => {
-        el.addEventListener("click", () => goToSlide(Number(el.dataset.jump)));
+        el.addEventListener("click", () => scrollToSlide(Number(el.dataset.jump)));
       });
 
+      renderSideNav(d);
+      setupReveal();
       updateChrome();
+      updateScrollState();
+    }
+
+    function renderSideNav(d) {
+      const nav = document.getElementById("side-nav");
+      nav.setAttribute("aria-label", d.ui.navAria);
+
+      const items = [
+        { label: d.ui.navHome, target: 0 },
+        { label: d.ui.navTimeline, target: 1 }
+      ];
+      d.experiences.forEach((exp, idx) => {
+        const milestone = d.timeline.find(item => item.type === "exp" && item.expIndex === idx);
+        const yearMatch = milestone ? milestone.period.match(/\d{4}/) : null;
+        const company = exp.company.replace(/\s*Software S\/A$/i, "");
+        items.push({
+          label: yearMatch ? `${company} · ${yearMatch[0]}` : company,
+          target: 2 + idx
+        });
+      });
+      items.push(
+        { label: d.ui.navBackground, target: 8 },
+        { label: d.ui.navContact, target: 9 }
+      );
+
+      nav.innerHTML = items.map(item => `
+        <button class="side-nav-item" type="button" data-target="${item.target}">
+          <span class="side-nav-track"><span class="side-nav-dot"></span></span>
+          <span class="side-nav-label">${item.label}</span>
+        </button>
+      `).join("");
+
+      nav.querySelectorAll(".side-nav-item").forEach(button => {
+        button.addEventListener("click", () => scrollToSlide(Number(button.dataset.target)));
+      });
+    }
+
+    function setupReveal() {
+      if (revealObserver) revealObserver.disconnect();
+      const sections = document.querySelectorAll(".slide");
+
+      if (!("IntersectionObserver" in window)) {
+        sections.forEach(section => section.classList.add("in-view"));
+        return;
+      }
+
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+
+      sections.forEach(section => {
+        revealObserver.observe(section);
+        if (section.getBoundingClientRect().top < window.innerHeight * 0.92) {
+          section.classList.add("in-view");
+        }
+      });
+    }
+
+    function getActiveSectionIndex() {
+      const sections = document.querySelectorAll(".slide");
+      const probe = window.innerHeight * 0.35;
+      let active = 0;
+      sections.forEach((section, index) => {
+        if (section.getBoundingClientRect().top <= probe) active = index;
+      });
+      return active;
+    }
+
+    function updateScrollState() {
+      const sections = document.querySelectorAll(".slide");
+      if (!sections.length) return;
+
+      const active = getActiveSectionIndex();
+      document.querySelectorAll(".side-nav-item").forEach((item, index) => {
+        const isActive = index === active;
+        item.classList.toggle("active", isActive);
+        if (isActive) item.setAttribute("aria-current", "true");
+        else item.removeAttribute("aria-current");
+      });
+
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      document.getElementById("progress-fill").style.width = `${progress * 100}%`;
+    }
+
+    function scrollToSlide(index, behavior = "smooth") {
+      const sections = document.querySelectorAll(".slide");
+      if (!sections.length) return;
+      const clamped = Math.max(0, Math.min(sections.length - 1, index));
+      const section = sections[clamped];
+      const top = section.offsetTop - 63;
+      window.scrollTo({ top: Math.max(0, top), behavior });
     }
 
     function updateChrome() {
@@ -1272,41 +1369,9 @@
       pdfLink.href = d.ui.pdfFile;
       pdfLink.setAttribute("download", d.ui.pdfDownloadName);
       document.getElementById("pdf-label").textContent = d.ui.downloadPdf;
-
-      const prevBtn = document.getElementById("btn-prev");
-      const nextBtn = document.getElementById("btn-next");
-      prevBtn.innerHTML = `${icon("arrow-left")}<span>${d.ui.prev}</span>`;
-      nextBtn.innerHTML = `<span>${d.ui.next}</span>${icon("arrow-right")}`;
-      prevBtn.disabled = currentSlide === 0;
-      nextBtn.disabled = currentSlide === TOTAL_SLIDES - 1;
-
-      document.getElementById("slide-counter").textContent = `${currentSlide + 1} / ${TOTAL_SLIDES}`;
-      document.getElementById("progress-fill").style.width = `${((currentSlide + 1) / TOTAL_SLIDES) * 100}%`;
-
-      const dotsContainer = document.getElementById("slide-dots");
-      dotsContainer.innerHTML = Array.from({ length: TOTAL_SLIDES }, (_, i) =>
-        `<button class="dot ${i === currentSlide ? "active" : ""}" type="button" aria-label="Slide ${i + 1}" data-dot="${i}"></button>`
-      ).join("");
-      dotsContainer.querySelectorAll(".dot").forEach(dot => {
-        dot.addEventListener("click", () => goToSlide(Number(dot.dataset.dot)));
-      });
     }
 
-    function goToSlide(index) {
-      const nextSlide = Math.max(0, Math.min(TOTAL_SLIDES - 1, index));
-      if (nextSlide === currentSlide) return;
-      currentSlide = nextSlide;
-      document.querySelectorAll(".slide").forEach((s, i) => {
-        const isActive = i === currentSlide;
-        s.classList.toggle("active", isActive);
-        if (isActive) s.scrollTop = 0;
-      });
-      updateChrome();
-    }
-
-    document.getElementById("btn-home").addEventListener("click", () => goToSlide(0));
-    document.getElementById("btn-prev").addEventListener("click", () => goToSlide(currentSlide - 1));
-    document.getElementById("btn-next").addEventListener("click", () => goToSlide(currentSlide + 1));
+    document.getElementById("btn-home").addEventListener("click", () => scrollToSlide(0));
 
     document.getElementById("btn-theme").addEventListener("click", () => {
       currentTheme = currentTheme === "light" ? "dark" : "light";
@@ -1314,61 +1379,48 @@
       updateChrome();
     });
 
-    document.getElementById("btn-lang-en").addEventListener("click", () => {
-      currentLang = "en";
-      localStorage.setItem("resume_presentation_lang", "en");
+    function setLanguage(lang) {
+      if (lang === currentLang) return;
+      currentLang = lang;
+      localStorage.setItem("resume_presentation_lang", lang);
+      const scrollY = window.scrollY;
       renderSlides();
-    });
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: scrollY, behavior: "auto" });
+        updateScrollState();
+      });
+    }
 
-    document.getElementById("btn-lang-pt").addEventListener("click", () => {
-      currentLang = "pt";
-      localStorage.setItem("resume_presentation_lang", "pt");
-      renderSlides();
-    });
+    document.getElementById("btn-lang-en").addEventListener("click", () => setLanguage("en"));
+    document.getElementById("btn-lang-pt").addEventListener("click", () => setLanguage("pt"));
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
-        if (e.key === " ") e.preventDefault();
-        goToSlide(currentSlide + 1);
-      } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
-        goToSlide(currentSlide - 1);
+      if (e.target.closest("input, textarea, select, [contenteditable]")) return;
+      const sections = document.querySelectorAll(".slide");
+      if (e.key === "ArrowRight") {
+        scrollToSlide(getActiveSectionIndex() + 1);
+      } else if (e.key === "ArrowLeft") {
+        scrollToSlide(getActiveSectionIndex() - 1);
       } else if (e.key === "Home") {
-        goToSlide(0);
+        e.preventDefault();
+        scrollToSlide(0);
       } else if (e.key === "End") {
-        goToSlide(TOTAL_SLIDES - 1);
+        e.preventDefault();
+        scrollToSlide(sections.length - 1);
       }
     });
 
-    let lastWheelNav = 0;
-    const WHEEL_COOLDOWN_MS = 480;
+    let scrollTicking = false;
+    window.addEventListener("scroll", () => {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        updateScrollState();
+        scrollTicking = false;
+      });
+    }, { passive: true });
 
-    window.addEventListener("wheel", (e) => {
-      if (Math.abs(e.deltaY) < 15) return;
-
-      const activeSlide = document.querySelector(".slide.active");
-      if (activeSlide) {
-        const hasOverflow = activeSlide.scrollHeight > activeSlide.clientHeight + 2;
-        if (hasOverflow) {
-          const atTop = activeSlide.scrollTop <= 2;
-          const atBottom = activeSlide.scrollTop + activeSlide.clientHeight >= activeSlide.scrollHeight - 2;
-          if ((e.deltaY > 0 && !atBottom) || (e.deltaY < 0 && !atTop)) {
-            return;
-          }
-        }
-      }
-
-      e.preventDefault();
-      const now = Date.now();
-      if (now - lastWheelNav < WHEEL_COOLDOWN_MS) return;
-
-      if (e.deltaY > 0 && currentSlide < TOTAL_SLIDES - 1) {
-        lastWheelNav = now;
-        goToSlide(currentSlide + 1);
-      } else if (e.deltaY < 0 && currentSlide > 0) {
-        lastWheelNav = now;
-        goToSlide(currentSlide - 1);
-      }
-    }, { passive: false });
+    window.addEventListener("resize", updateScrollState);
 
     hydrateIcons();
     renderSlides();
