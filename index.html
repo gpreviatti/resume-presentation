@@ -1158,7 +1158,7 @@
 
       const timelineItemsHtml = d.timeline.map(item => {
         const isClickable = item.type === "exp";
-        const jumpAttr = isClickable ? `data-jump="${2 + item.expIndex}"` : "";
+        const jumpAttr = isClickable ? `data-jump="${3 + item.expIndex}"` : "";
         return `
           <div class="timeline-item ${item.type} ${isClickable ? "clickable" : ""}" ${jumpAttr}>
             <div class="timeline-dot"></div>
@@ -1173,7 +1173,7 @@
       }).join("");
 
       const timelineSlide = `
-        <section class="slide" id="slide-1" data-index="1">
+        <section class="slide" id="slide-2" data-index="2">
           <div class="slide-inner">
             <span class="eyebrow">${d.ui.timelineEyebrow}</span>
             <h2 class="section-title">${d.ui.timelineTitle}</h2>
@@ -1184,7 +1184,7 @@
       `;
 
       const expSlides = d.experiences.map((exp, idx) => {
-        const slideIdx = 2 + idx;
+        const slideIdx = 3 + idx;
         const projectsHtml = exp.projects.length
           ? `
             <div class="exp-block-title">${d.ui.mainProjects}</div>
@@ -1224,7 +1224,7 @@
       }).join("");
 
       const eduSlide = `
-        <section class="slide" id="slide-8" data-index="8">
+        <section class="slide" id="slide-1" data-index="1">
           <div class="slide-inner">
             <span class="eyebrow">${d.ui.eduEyebrow}</span>
             <h2 class="section-title">${d.ui.eduTitle}</h2>
@@ -1268,7 +1268,7 @@
         </section>
       `;
 
-      deck.innerHTML = coverSlide + timelineSlide + expSlides + eduSlide + closingSlide;
+      deck.innerHTML = coverSlide + eduSlide + timelineSlide + expSlides + closingSlide;
 
       deck.querySelectorAll("[data-jump]").forEach(el => {
         el.addEventListener("click", () => scrollToSlide(Number(el.dataset.jump)));
@@ -1285,7 +1285,8 @@
 
       const items = [
         { label: d.ui.navHome, target: 0 },
-        { label: d.ui.navTimeline, target: 1 }
+        { label: d.ui.navBackground, target: 1 },
+        { label: d.ui.navTimeline, target: 2 }
       ];
       d.experiences.forEach((exp, idx) => {
         const milestone = d.timeline.find(item => item.type === "exp" && item.expIndex === idx);
@@ -1293,13 +1294,10 @@
         const company = exp.company.replace(/\s*Software S\/A$/i, "");
         items.push({
           label: yearMatch ? `${company} · ${yearMatch[0]}` : company,
-          target: 2 + idx
+          target: 3 + idx
         });
       });
-      items.push(
-        { label: d.ui.navBackground, target: 8 },
-        { label: d.ui.navContact, target: 9 }
-      );
+      items.push({ label: d.ui.navContact, target: 9 });
 
       nav.innerHTML = items.map(item => `
         <button class="side-nav-item" type="button" data-target="${item.target}">
