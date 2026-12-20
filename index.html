@@ -54,6 +54,7 @@
       color: var(--text);
       transition: background var(--transition), color var(--transition);
       overflow-x: hidden;
+      overflow-x: clip;
     }
 
     /* Hide native scrollbar — position is shown by the top progress bar and side navigation */
@@ -243,9 +244,8 @@
       min-height: calc(100dvh - 63px);
       padding: 64px 220px 64px 56px;
       border-bottom: 1px solid var(--border);
-      scroll-margin-top: 63px;
       opacity: 0;
-      will-change: opacity, transform;
+      will-change: opacity;
     }
 
     .slide:last-child {
@@ -256,6 +256,8 @@
       width: 100%;
       max-width: 1060px;
       margin: auto;
+      transform: translateY(var(--fade-shift, 0px));
+      will-change: transform;
     }
 
     /* Typography & Badges */
@@ -750,6 +752,9 @@
         page-break-after: always;
         break-after: page;
         padding: 20px 0;
+      }
+      .slide-inner {
+        transform: none !important;
       }
       .slide:last-child {
         page-break-after: auto;
@@ -1311,41 +1316,98 @@
       });
     }
 
+    const SECTION_TOP_OFFSET = 63; // Fixed topbar (60px) + progress bar (3px)
+
+    function getViewportMetrics() {
+      const vh = window.innerHeight;
+      return {
+        vh,
+        portTop: SECTION_TOP_OFFSET,
+        portBottom: vh,
+        usable: Math.max(1, vh - SECTION_TOP_OFFSET)
+      };
+    }
+
+    /* Layout-based viewport rect: ignores transforms so fade math stays stable */
+    function getSectionViewportRect(section) {
+      const top = section.offsetTop - window.scrollY;
+      const height = section.offsetHeight;
+      return { top, bottom: top + height, height };
+    }
+
+    function getSectionCoverage(rect, metrics) {
+      const visibleTop = Math.max(rect.top, metrics.portTop);
+      const visibleBottom = Math.min(rect.bottom, metrics.portBottom);
+      return Math.min(1, Math.max(0, (visibleBottom - visibleTop) / metrics.usable));
+    }
+
+    function isTallSection(section, metrics) {
+      return section.offsetHeight > metrics.usable + 1;
+    }
+
+    /* Target scroll position that frames a section inside the viewport below the topbar:
+       tall sections align to the top so their content can be read while scrolling;
+       sections that fit the viewport are centered in the snapport. */
+    function getSlideAnchor(section, metrics) {
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - metrics.vh);
+      const portCenter = (metrics.portTop + metrics.portBottom) / 2;
+      const raw = isTallSection(section, metrics)
+        ? section.offsetTop - metrics.portTop
+        : section.offsetTop + section.offsetHeight / 2 - portCenter;
+      return Math.min(maxScroll, Math.max(0, raw));
+    }
+
+    function isAtSlideAnchor(section, metrics, tolerance = 2) {
+      return Math.abs(window.scrollY - getSlideAnchor(section, metrics)) <= tolerance;
+    }
+
     function getActiveSectionIndex() {
-      const sections = document.querySelectorAll(".slide");
-      const probe = window.innerHeight * 0.35;
+      const metrics = getViewportMetrics();
       let active = 0;
-      sections.forEach((section, index) => {
-        if (section.getBoundingClientRect().top <= probe) active = index;
+      let bestCoverage = -1;
+      document.querySelectorAll(".slide").forEach((section, index) => {
+        const coverage = getSectionCoverage(getSectionViewportRect(section), metrics);
+        if (coverage > bestCoverage + 1e-6) {
+          bestCoverage = coverage;
+          active = index;
+        }
       });
       return active;
     }
 
-    /* Scroll-linked fade: sections fade in as they enter from below and fade out as they leave above */
+    /* Scroll-linked fade: opacity follows how much of the snapport each section covers,
+       so a centered section is fully visible while neighbors fade in/out symmetrically */
     function updateSlideFade() {
-      const sections = document.querySelectorAll(".slide");
-      const vh = window.innerHeight;
+      const metrics = getViewportMetrics();
+      const portCenter = (metrics.portTop + metrics.portBottom) / 2;
+      let active = 0;
+      let bestCoverage = -1;
 
-      sections.forEach(section => {
-        const rect = section.getBoundingClientRect();
-        const fadeIn = Math.min(1, Math.max(0, (vh - rect.top) / (vh * 0.35)));
-        const fadeOut = Math.min(1, Math.max(0, (rect.bottom - vh * 0.08) / (vh * 0.5)));
-        const opacity = Math.min(fadeIn, fadeOut);
+      document.querySelectorAll(".slide").forEach((section, index) => {
+        const rect = getSectionViewportRect(section);
+        const coverage = getSectionCoverage(rect, metrics);
+        const eased = coverage * coverage * (3 - 2 * coverage);
 
-        section.style.opacity = opacity.toFixed(3);
-        section.style.transform = prefersReducedMotion
-          ? "none"
-          : `translateY(${((1 - fadeIn) * 28 - (1 - fadeOut) * 24).toFixed(2)}px)`;
+        section.style.opacity = eased.toFixed(3);
+        const sectionCenter = rect.top + rect.height / 2;
+        const direction = sectionCenter >= portCenter ? 1 : -1;
+        const shift = prefersReducedMotion ? 0 : (1 - eased) * 22 * direction;
+        section.style.setProperty("--fade-shift", `${shift.toFixed(2)}px`);
+
+        if (coverage > bestCoverage + 1e-6) {
+          bestCoverage = coverage;
+          active = index;
+        }
       });
+
+      return active;
     }
 
     function updateScrollState() {
       const sections = document.querySelectorAll(".slide");
       if (!sections.length) return;
 
-      updateSlideFade();
-
-      const active = getActiveSectionIndex();
+      const active = updateSlideFade();
       document.querySelectorAll(".side-nav-item").forEach((item, index) => {
         const isActive = index === active;
         item.classList.toggle("active", isActive);
@@ -1358,13 +1420,152 @@
       document.getElementById("progress-fill").style.width = `${progress * 100}%`;
     }
 
-    function scrollToSlide(index, behavior = "smooth") {
+    function scrollToSlide(index, behavior = "smooth", lockSteps = true) {
       const sections = document.querySelectorAll(".slide");
       if (!sections.length) return;
       const clamped = Math.max(0, Math.min(sections.length - 1, index));
-      const section = sections[clamped];
-      const top = section.offsetTop - 63;
-      window.scrollTo({ top: Math.max(0, top), behavior });
+      const metrics = getViewportMetrics();
+      const target = getSlideAnchor(sections[clamped], metrics);
+      if (lockSteps) {
+        const distance = Math.abs(target - window.scrollY);
+        lockSlideSteps(behavior === "smooth" ? Math.min(1400, 550 + distance * 0.12) : 120);
+      }
+      window.scrollTo({
+        top: target,
+        behavior: prefersReducedMotion ? "auto" : behavior
+      });
+    }
+
+    /* Wheel / keyboard stepping: one gesture = one slide, while tall slides keep native
+       in-section scrolling until their edge is reached. Touch scrolling stays native. */
+    const WHEEL_STEP_THRESHOLD = 24;
+    let wheelAccum = 0;
+    let wheelResetTimer = null;
+    let stepLockUntil = 0;
+    let settleTimer = null;
+
+    function lockSlideSteps(ms) {
+      stepLockUntil = Math.max(stepLockUntil, performance.now() + ms);
+    }
+
+    function isStepLocked() {
+      return performance.now() < stepLockUntil;
+    }
+
+    function getTallScrollBounds(section, metrics) {
+      return {
+        top: section.offsetTop - metrics.portTop,
+        bottom: section.offsetTop + section.offsetHeight - metrics.vh
+      };
+    }
+
+    function normalizeWheelDelta(e) {
+      if (e.deltaMode === 1) return e.deltaY * 16;
+      if (e.deltaMode === 2) return e.deltaY * window.innerHeight;
+      return e.deltaY;
+    }
+
+    /* Steps one slide in the given direction; returns false when native scrolling should handle it */
+    function tryStepSlide(direction, pageFraction) {
+      const sections = document.querySelectorAll(".slide");
+      if (!sections.length) return false;
+      const metrics = getViewportMetrics();
+      const active = getActiveSectionIndex();
+      const section = sections[active];
+      const tall = isTallSection(section, metrics);
+
+      if (tall) {
+        const bounds = getTallScrollBounds(section, metrics);
+        const atOuterEdge = direction > 0
+          ? window.scrollY >= bounds.bottom - 1
+          : window.scrollY <= bounds.top + 1;
+        if (!atOuterEdge) {
+          const page = metrics.usable * pageFraction;
+          const rawTarget = window.scrollY + direction * page;
+          const target = Math.min(bounds.bottom, Math.max(bounds.top, rawTarget));
+          if (Math.abs(target - window.scrollY) < 1) return false;
+          lockSlideSteps(500);
+          window.scrollTo({ top: target, behavior: prefersReducedMotion ? "auto" : "smooth" });
+          return true;
+        }
+        scrollToSlide(active + direction);
+        return true;
+      }
+
+      /* A section that fits the viewport is always snapped back to its anchor;
+         if we are already on the anchor, move to the neighboring section. */
+      const target = isAtSlideAnchor(section, metrics) ? active + direction : active;
+      scrollToSlide(target);
+      return true;
+    }
+
+    window.addEventListener("wheel", (e) => {
+      if (e.ctrlKey) return; // pinch zoom
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      const delta = normalizeWheelDelta(e);
+      if (!delta) return;
+
+      if (isStepLocked()) {
+        if (e.cancelable) e.preventDefault();
+        lockSlideSteps(500); // let trackpad/wheel momentum die out before the next step
+        return;
+      }
+
+      const direction = delta > 0 ? 1 : -1;
+      const sections = document.querySelectorAll(".slide");
+      if (!sections.length) return;
+      const metrics = getViewportMetrics();
+      const active = getActiveSectionIndex();
+      const section = sections[active];
+
+      if (isTallSection(section, metrics)) {
+        const bounds = getTallScrollBounds(section, metrics);
+        const atOuterEdge = direction > 0
+          ? window.scrollY >= bounds.bottom - 1
+          : window.scrollY <= bounds.top + 1;
+        if (!atOuterEdge) {
+          wheelAccum = 0; // free scrolling inside a tall section
+          return;
+        }
+      }
+
+      if (e.cancelable) e.preventDefault();
+      wheelAccum += delta;
+      window.clearTimeout(wheelResetTimer);
+      wheelResetTimer = window.setTimeout(() => { wheelAccum = 0; }, 160);
+      if (Math.abs(wheelAccum) < WHEEL_STEP_THRESHOLD) return;
+      const stepDir = wheelAccum > 0 ? 1 : -1;
+      wheelAccum = 0;
+      if (isTallSection(section, metrics)) scrollToSlide(active + stepDir);
+      else scrollToSlide(isAtSlideAnchor(section, metrics) ? active + stepDir : active);
+    }, { passive: false });
+
+    /* Settle after any native scroll (touch, momentum inside tall sections): short sections
+       always land centered; tall sections stay free unless resting past an edge. */
+    function settleScrollPosition() {
+      if (isStepLocked()) return;
+      const sections = document.querySelectorAll(".slide");
+      if (!sections.length) return;
+      const metrics = getViewportMetrics();
+      const active = getActiveSectionIndex();
+      const section = sections[active];
+
+      if (!isTallSection(section, metrics)) {
+        if (!isAtSlideAnchor(section, metrics, 3)) scrollToSlide(active, "smooth", false);
+        return;
+      }
+
+      const bounds = getTallScrollBounds(section, metrics);
+      if (window.scrollY > bounds.bottom + 1) {
+        scrollToSlide(active + 1, "smooth", false);
+      } else if (window.scrollY < bounds.top - 1) {
+        scrollToSlide(active, "smooth", false);
+      }
+    }
+
+    function scheduleSettle() {
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(settleScrollPosition, 140);
     }
 
     function updateChrome() {
@@ -1393,12 +1594,12 @@
 
     function setLanguage(lang) {
       if (lang === currentLang) return;
+      const active = getActiveSectionIndex();
       currentLang = lang;
       localStorage.setItem("resume_presentation_lang", lang);
-      const scrollY = window.scrollY;
       renderSlides();
       requestAnimationFrame(() => {
-        window.scrollTo({ top: scrollY, behavior: "auto" });
+        scrollToSlide(active, "auto", false);
         updateScrollState();
       });
     }
@@ -1409,17 +1610,37 @@
     document.addEventListener("keydown", (e) => {
       if (e.target.closest("input, textarea, select, [contenteditable]")) return;
       const sections = document.querySelectorAll(".slide");
-      if (e.key === "ArrowRight") {
-        scrollToSlide(getActiveSectionIndex() + 1);
-      } else if (e.key === "ArrowLeft") {
-        scrollToSlide(getActiveSectionIndex() - 1);
-      } else if (e.key === "Home") {
+      if (!sections.length) return;
+      const key = e.key;
+
+      if (key === "Home") {
         e.preventDefault();
-        scrollToSlide(0);
-      } else if (e.key === "End") {
-        e.preventDefault();
-        scrollToSlide(sections.length - 1);
+        if (!isStepLocked()) scrollToSlide(0);
+        return;
       }
+      if (key === "End") {
+        e.preventDefault();
+        if (!isStepLocked()) scrollToSlide(sections.length - 1);
+        return;
+      }
+
+      const isNext = key === "ArrowRight" || key === "ArrowDown" || key === "PageDown" || (key === " " && !e.shiftKey);
+      const isPrev = key === "ArrowLeft" || key === "ArrowUp" || key === "PageUp" || (key === " " && e.shiftKey);
+      if (!isNext && !isPrev) return;
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (key === " " && e.target.closest("button, a, [role='button']")) return;
+
+      const direction = isNext ? 1 : -1;
+      if (key === "ArrowRight" || key === "ArrowLeft") {
+        e.preventDefault();
+        if (!isStepLocked()) scrollToSlide(getActiveSectionIndex() + direction);
+        return;
+      }
+
+      e.preventDefault();
+      if (isStepLocked() || e.repeat) return;
+      const fraction = key === "ArrowDown" || key === "ArrowUp" ? 0.25 : 0.85;
+      tryStepSlide(direction, fraction);
     });
 
     let scrollTicking = false;
@@ -1430,6 +1651,7 @@
         updateScrollState();
         scrollTicking = false;
       });
+      scheduleSettle();
     }, { passive: true });
 
     window.addEventListener("resize", updateScrollState);
