@@ -56,6 +56,19 @@
       overflow-x: hidden;
     }
 
+    /* Hide native scrollbar — position is shown by the top progress bar and side navigation */
+    html {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+      display: none;
+    }
+
     a {
       color: inherit;
       text-decoration: none;
