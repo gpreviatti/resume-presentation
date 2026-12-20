@@ -245,13 +245,7 @@
       border-bottom: 1px solid var(--border);
       scroll-margin-top: 63px;
       opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.6s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .slide.in-view {
-      opacity: 1;
-      transform: none;
+      will-change: opacity, transform;
     }
 
     .slide:last-child {
@@ -583,7 +577,32 @@
       gap: 2px;
       padding: 8px;
       border-radius: 14px;
+      border: 1px solid transparent;
+      background: transparent;
       z-index: 40;
+      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .side-nav:hover,
+    .side-nav:focus-within {
+      background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+      border-color: var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .side-nav-label {
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      transition: max-width 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+
+    .side-nav:hover .side-nav-label,
+    .side-nav:focus-within .side-nav-label {
+      max-width: 200px;
+      opacity: 1;
     }
 
     .side-nav-item {
@@ -649,12 +668,6 @@
       .side-nav {
         right: 16px;
       }
-      .side-nav-item {
-        padding: 6px;
-      }
-      .side-nav-label {
-        display: none;
-      }
     }
 
     @media (max-width: 860px) {
@@ -716,11 +729,6 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .slide {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
       .progress-fill {
         transition: none;
       }
@@ -735,8 +743,8 @@
       .topbar, .side-nav, .progress-track { display: none; }
       .deck { padding: 0; height: auto; }
       .slide {
-        opacity: 1;
-        transform: none;
+        opacity: 1 !important;
+        transform: none !important;
         min-height: 0;
         border-bottom: none;
         page-break-after: always;
@@ -1113,7 +1121,7 @@
 
     let currentLang = detectInitialLanguage();
     let currentTheme = detectInitialTheme();
-    let revealObserver = null;
+    const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function renderSlides() {
       const d = DATA[currentLang];
@@ -1267,7 +1275,6 @@
       });
 
       renderSideNav(d);
-      setupReveal();
       updateChrome();
       updateScrollState();
     }
@@ -1306,32 +1313,6 @@
       });
     }
 
-    function setupReveal() {
-      if (revealObserver) revealObserver.disconnect();
-      const sections = document.querySelectorAll(".slide");
-
-      if (!("IntersectionObserver" in window)) {
-        sections.forEach(section => section.classList.add("in-view"));
-        return;
-      }
-
-      revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
-
-      sections.forEach(section => {
-        revealObserver.observe(section);
-        if (section.getBoundingClientRect().top < window.innerHeight * 0.92) {
-          section.classList.add("in-view");
-        }
-      });
-    }
-
     function getActiveSectionIndex() {
       const sections = document.querySelectorAll(".slide");
       const probe = window.innerHeight * 0.35;
@@ -1342,9 +1323,29 @@
       return active;
     }
 
+    /* Scroll-linked fade: sections fade in as they enter from below and fade out as they leave above */
+    function updateSlideFade() {
+      const sections = document.querySelectorAll(".slide");
+      const vh = window.innerHeight;
+
+      sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        const fadeIn = Math.min(1, Math.max(0, (vh - rect.top) / (vh * 0.35)));
+        const fadeOut = Math.min(1, Math.max(0, (rect.bottom - vh * 0.08) / (vh * 0.5)));
+        const opacity = Math.min(fadeIn, fadeOut);
+
+        section.style.opacity = opacity.toFixed(3);
+        section.style.transform = prefersReducedMotion
+          ? "none"
+          : `translateY(${((1 - fadeIn) * 28 - (1 - fadeOut) * 24).toFixed(2)}px)`;
+      });
+    }
+
     function updateScrollState() {
       const sections = document.querySelectorAll(".slide");
       if (!sections.length) return;
+
+      updateSlideFade();
 
       const active = getActiveSectionIndex();
       document.querySelectorAll(".side-nav-item").forEach((item, index) => {
