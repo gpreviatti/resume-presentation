@@ -778,10 +778,6 @@
         <button class="lang-btn" id="btn-lang-en" type="button">EN</button>
         <button class="lang-btn" id="btn-lang-pt" type="button">PT</button>
       </div>
-      <a class="btn-pill" id="btn-pdf" href="resume-en-us.pdf" download="Giovanni_Brunno_Previatti_Resume_EN.pdf" aria-label="Download PDF">
-        <span data-icon="download"></span>
-        <span id="pdf-label">Download PDF</span>
-      </a>
       <button class="btn-pill" id="btn-theme" type="button" aria-label="Toggle theme">
         <span id="theme-icon" data-icon="moon"></span>
         <span id="theme-label">Dark</span>
@@ -825,9 +821,6 @@
           dark: "Dark",
           light: "Light",
           light: "Light",
-          downloadPdf: "Download PDF",
-          pdfFile: "resume-en-us.pdf",
-          pdfDownloadName: "Giovanni_Brunno_Previatti_Resume_EN.pdf",
           coverEyebrow: "Career Presentation",
           coverTitle: "Giovanni Brunno Previatti",
           coverSubtitle: "Senior Software Engineer & AI Engineer — Building scalable cloud-native & enterprise systems",
@@ -944,7 +937,7 @@
             role: "Senior Software Engineer / AI Engineer",
             period: "November 2026 – Present",
             technologies: [".Net/.Net Core", "C#", "Spec Driven Development", "Azure DevOps", "React", "Azure", "Git", "Github", "Redis", "Cosmos DB", "Kubernetes", "Datadog"],
-            responsibilities: "Develop and maintain features for the operations management system of a major food-industry client, serving an average of 1,000 daily active users. The platform enables end-to-end management of operational demand and strict control over company-supplied food inventory, reducing waste and driving greater operational and financial efficiency.",
+            responsibilities: "Develop and maintain features for the operations management system of a major food-industry client, serving an average of 1,000 daily active users, using a fully agentic development workflow based on Spec Driven Development. The platform enables end-to-end management of operational demand and strict control over company-supplied food inventory, reducing waste and driving greater operational and financial efficiency.",
             projects: []
           }
         ],
@@ -963,9 +956,6 @@
           dark: "Escuro",
           light: "Claro",
           light: "Claro",
-          downloadPdf: "Baixar PDF",
-          pdfFile: "resume-pt-br.pdf",
-          pdfDownloadName: "Giovanni_Brunno_Previatti_Curriculo_PT.pdf",
           coverEyebrow: "Apresentação de Carreira",
           coverTitle: "Giovanni Brunno Previatti",
           coverSubtitle: "Engenheiro de Software Sênior & AI Engineer — Construindo sistemas cloud-native e corporativos escaláveis",
@@ -1082,7 +1072,7 @@
             role: "Engenheiro de Software Sênior / AI Engineer",
             period: "Novembro 2026 – Presente",
             technologies: [".Net/.Net Core", "C#", "Spec Driven Development", "Azure DevOps", "React", "Azure", "Git", "Github", "Redis", "Cosmos DB", "Kubernetes", "Datadog"],
-            responsibilities: "Desenvolver e manter funcionalidades para o sistema de gestão operacional de um grande cliente do setor alimentício, atendendo em média 1.000 usuários diários. A solução permite o gerenciamento completo da demanda operacional e o controle rigoroso dos insumos e alimentos fornecidos pela empresa, reduzindo desperdícios e impulsionando a eficiência operacional e financeira.",
+            responsibilities: "Desenvolver e manter funcionalidades para o sistema de gestão operacional de um grande cliente do setor alimentício, atendendo em média 1.000 usuários diários, utilizando um workflow de desenvolvimento totalmente agêntico baseado em Spec Driven Development. A solução permite o gerenciamento completo da demanda operacional e o controle rigoroso dos insumos e alimentos fornecidos pela empresa, reduzindo desperdícios e impulsionando a eficiência operacional e financeira.",
             projects: []
           }
         ],
@@ -1579,10 +1569,6 @@
 
       document.getElementById("theme-icon").innerHTML = icon(currentTheme === "dark" ? "sun" : "moon");
       document.getElementById("theme-label").textContent = currentTheme === "dark" ? d.ui.light : d.ui.dark;
-      const pdfLink = document.getElementById("btn-pdf");
-      pdfLink.href = d.ui.pdfFile;
-      pdfLink.setAttribute("download", d.ui.pdfDownloadName);
-      document.getElementById("pdf-label").textContent = d.ui.downloadPdf;
     }
 
     document.getElementById("btn-home").addEventListener("click", () => scrollToSlide(0));
